@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="splash">
+    <div class="splash-content">
+      <h1>🎬 Movie Explorer</h1>
+      <p>Search. Discover. Watch.</p>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <header class="container">
+    <h1>🎬 Movie Explorer</h1>
+
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search for movies...">
+    </div>
+
+    <button id="favBtn" class="fav-btn">
+      ❤️ Favorites <span id="favCount"></span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content container">
+      <div class="hero-text">
+        <h1>
+          Find Your Next <br>
+          <span>Favorite Movie</span>
+        </h1>
+        <p>
+          Explore thousands of movies, watch trailers, and add to your favorites.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dashboard container">
+    <div class="filter-group">
+      <span>FILTER BY</span>
+
+      <button data-min="0" data-max="10" class="active">⭐ All</button>
+      <button data-min="9" data-max="10">⭐ 9+</button>
+      <button data-min="8" data-max="8.9">⭐ 8+</button>
+      <button data-min="7" data-max="7.9">⭐ 7+</button>
+      <button data-min="6" data-max="6.9">⭐ 6+</button>
+      <button data-min="0" data-max="5.9">⭐ Below 6</button>
+    </div>
+
+    <div class="sort-group">
+      <div class="custom-dropdown" id="yearDropdown">
+        <div class="dropdown-selected">All Years</div>
+        <div class="dropdown-options"></div>
+      </div>
+
+      <select id="genreFilter">
+        <option value="">All Genres</option>
+        <option value="28">Action</option>
+        <option value="35">Comedy</option>
+        <option value="18">Drama</option>
+        <option value="27">Horror</option>
+        <option value="10749">Romance</option>
+        <option value="878">Sci-Fi</option>
+      </select>
+
+      <select id="sortSelect">
+        <option value="popularity.desc">Popularity</option>
+        <option value="vote_average.desc">Rating</option>
+        <option value="release_date.desc">Newest</option>
+      </select>
+    </div>
+  </section>
+
+  <main id="movies"></main>
+
+  <div id="pagination"></div>
+
+  <div id="modal" class="hidden">
+    <div class="modal-content">
+      <span id="closeModal">✖</span>
+      <iframe id="trailer" frameborder="0" allowfullscreen></iframe>
+      <p id="overview"></p>
+    </div>
+  </div>
+
+  <div id="favoritesPanel" class="hidden">
+    <div class="fav-header">
+      <h2>❤️ Your Favorites <span id="panelFavCount">0</span></h2>
+      <span id="closeFav">✖</span>
+    </div>
+
+    <div id="favoritesList"></div>
+
+    <button id="clearFav" class="clear-btn">
+      🗑 Clear All Favorites
+    </button>
+  </div>
+
+  <div class="bg-orbs"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
